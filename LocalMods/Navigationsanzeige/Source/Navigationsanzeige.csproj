@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>1.2.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\..</GameDir>
+    <OutputPath>../Windows/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Shared/LegacySettings.cs" Link="LegacySettings.cs" Condition="!Exists('LegacySettings.cs')" />
+    <AssemblyMetadata Include="GameVersion" Value="1.15.41.0" />
+    <Reference Include="Barotrauma;BarotraumaCore;XNATypes;MonoGame.Framework.Windows.NetStandard;0Harmony">
+      <HintPath>$(GameDir)/%(Identity).dll</HintPath>
+      <ExternallyResolved>true</ExternallyResolved>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPackage name="Bot Camera" altnames="Botkamera" modversion="1.1.1" gameversion="1.15.41.0" corepackage="false">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+</ContentPackage>

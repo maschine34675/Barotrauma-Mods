@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPackage name="Navigation Display" altnames="Navigationsanzeige" modversion="1.2.1" gameversion="1.15.41.0" corepackage="false">
+  <Text file="%ModDir%/English.xml" />
+  <Item file="%ModDir%/Modul.xml" />
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+</ContentPackage>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" translatedname="English">
+  <entityname.navsignalmodule>Navigation Display Module</entityname.navsignalmodule>
+  <entitydescription.navsignalmodule>Shows up to six wired signals on a navigation terminal. Connect the “current_position_x” output to “Terminal”. Connect each device to one of the inputs marked “Value 1” to “Value 6”.</entitydescription.navsignalmodule>
+  <navsignalmodule.terminal>Terminal</navsignalmodule.terminal>
+  <navsignalmodule.channel>Value [num]</navsignalmodule.channel>
+</infotexts>

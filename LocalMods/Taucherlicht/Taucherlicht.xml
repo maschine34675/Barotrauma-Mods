@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemAssembly name="Diver Light" identifier="taucherlicht_suchlicht" description="Mount this searchlight on top of the main submarine, connect power and adjust its rotation limits. It turns on when a crew member controlled by a player is in open water within its range and arc." hideinmenus="false">
+  <Item name="" identifier="searchlight" ID="10" rect="-24,20,49,40" Scale="0.5" Tags="searchlight,diverlight" conditionpercentage="100" HasBeenInstantiatedOnce="True">
+    <LightComponent IsOn="False" Range="2500" />
+    <Turret RotationLimits="180,360" AutoOperate="False" />
+    <ConnectionPanel>
+      <requireditem items="screwdriver" type="Equipped" />
+      <input name="toggle" />
+      <input name="power_in" />
+      <input name="position_in" />
+      <input name="set_light" />
+      <input name="set_state" />
+    </ConnectionPanel>
+  </Item>
+</ItemAssembly>

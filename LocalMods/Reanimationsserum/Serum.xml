@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item identifier="reanimationsserum" name="Revival Serum" category="Medical"
+        tags="smallitem,medical" cargocontaineridentifier="mediccrate"
+        maxstacksize="32" maxstacksizecharacterinventory="8"
+        isshootable="true" requireaimtouse="true" useinhealthinterface="false"
+        scale="0.5" impactsoundtag="impact_metal_light"
+        spritecolor="91,255,201,255" inventoryiconcolor="91,255,201,255">
+    <PreferredContainer primary="medcab" secondary="medcontainer" />
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="60" amount="1">
+      <RequiredSkill identifier="medical" level="80" />
+      <RequiredItem identifier="deusizine" amount="1" />
+      <RequiredItem identifier="adrenaline" amount="1" />
+      <RequiredItem identifier="antibloodloss2" amount="1" />
+    </Fabricate>
+    <InventoryIcon texture="Content/Items/Medical/Medicines.png" sourcerect="223,0,38,69" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Medical/Medicines.png" sourcerect="223,0,38,69" depth="0.6" origin="0.5,0.5" />
+    <Body width="25" height="55" density="10.2" waterdragcoefficient="1" />
+    <!-- The plugin validates the target and consumes one dose on success. -->
+    <Holdable slots="Any,RightHand,LeftHand" characterusable="true" aimable="true" autoactivateonuse="true"
+              handle1="0,-8" aimpos="40,5" holdangle="220" aimangle="270" msg="ItemMsgPickUpSelect" />
+  </Item>
+</Items>

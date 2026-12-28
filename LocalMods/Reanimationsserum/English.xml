@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <entityname.reanimationsserum>Revival Serum</entityname.reanimationsserum>
+  <entitydescription.reanimationsserum>Revives a fallen crew bot with 30% health. Hold the syringe, aim at the body from within 2 m and press Fire. A dose is only consumed on success. Use “fallenbots” in the F3 console to locate bodies.</entitydescription.reanimationsserum>
+</infotexts>

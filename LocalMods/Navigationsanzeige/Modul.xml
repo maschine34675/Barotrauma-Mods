@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item identifier="navsignalmodule" category="Electrical" tags="smallitem,logic" scale="0.5"
+        grabwhenselected="true" impactsoundtag="impact_metal_light">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="512,900,63,54" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Electricity/signalcomp.png" sourcerect="128,128,32,32" origin="0.5,0.5" depth="0.8" canflipx="false" />
+    <Body width="31" height="25" density="15" />
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand"
+              msg="ItemMsgDetachWrench" msgwhendropped="ItemMsgPickupSelect" pickingtime="5.0"
+              aimpos="65,-10" handle1="0,0" attachable="true" attachedbydefault="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="fpgacircuit" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="fpgacircuit" />
+    </Deconstruct>
+    <MemoryComponent canbeselected="true" value="" maxvaluelength="512" />
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.24,0.46" minsize="400,430" maxsize="560,580" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <input name="terminal_in" displayname="navsignalmodule.terminal" maxwires="1" />
+      <input name="wert_1" displayname="navsignalmodule.channel~[num]=1" maxwires="1" />
+      <input name="wert_2" displayname="navsignalmodule.channel~[num]=2" maxwires="1" />
+      <input name="wert_3" displayname="navsignalmodule.channel~[num]=3" maxwires="1" />
+      <input name="wert_4" displayname="navsignalmodule.channel~[num]=4" maxwires="1" />
+      <input name="wert_5" displayname="navsignalmodule.channel~[num]=5" maxwires="1" />
+      <input name="wert_6" displayname="navsignalmodule.channel~[num]=6" maxwires="1" />
+    </ConnectionPanel>
+  </Item>
+</Items>

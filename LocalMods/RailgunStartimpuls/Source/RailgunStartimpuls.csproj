@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>1.0.1</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\..</GameDir>
+    <Host Condition="'$(Host)' == ''">Client</Host>
+    <GameAssembly Condition="'$(Host)' == 'Client'">Barotrauma</GameAssembly>
+    <GameAssembly Condition="'$(Host)' == 'Server'">DedicatedServer</GameAssembly>
+    <DefineConstants Condition="'$(Host)' == 'Server'">$(DefineConstants);SERVER</DefineConstants>
+    <AssemblyName>RailgunStartimpuls$(Host)</AssemblyName>
+    <OutputPath>../Windows/</OutputPath>
+    <IntermediateOutputPath>obj/$(Host)/$(Configuration)/</IntermediateOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="GameVersion" Value="1.15.41.0" />
+    <Reference Include="$(GameAssembly);BarotraumaCore;XNATypes;Farseer.NetStandard;MonoGame.Framework.Windows.NetStandard;0Harmony;System.Collections.Immutable">
+      <HintPath>$(GameDir)/%(Identity).dll</HintPath>
+      <ExternallyResolved>true</ExternallyResolved>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

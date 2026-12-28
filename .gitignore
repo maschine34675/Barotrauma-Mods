@@ -1,0 +1,16 @@
+/artifacts/
+**/bin/
+**/obj/
+**/Windows/
+.vs/
+.idea/
+*.dll
+*.pdb
+*.user
+*.log
+*.sub
+*.save
+*.vdf
+.env
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPackage name="Large Cabinets 11x9" altnames="Stahlschränke 11x9,Stahlschränke 10x8" modversion="1.2.1" gameversion="1.15.41.0" corepackage="false">
+  <Item file="%ModDir%/Stahlschrank.xml" />
+  <Item file="%ModDir%/Medikamentenschrank.xml" />
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+</ContentPackage>
