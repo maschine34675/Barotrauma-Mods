@@ -1,0 +1,20 @@
+Want the infirmary closer to the docking airlock? Move the room without demolishing it. [b]Outpost Shipyard[/b] adds a puzzle mode to the module planner so you can rearrange an outpost you own and preview the passages between rooms.
+
+[b]Requires Home & Harbor on Windows. Single-player only.[/b] Enable the DLC and Outpost Shipyard in the Mods menu.
+
+[b]Back up your campaign first.[/b] Once you apply a layout, the next save can make it permanent. Disabling the mod will leave the saved layout in place.
+
+[h2]Plan your layout[/h2]
+Finish any pending construction or removal orders. Open [b]Outpost Management → Modules → Puzzle mode[/b].
+
+[list]
+[*]Drag a room to detach it. Line up two doors or hatches and release to snap them together. You can also click a turquoise connector and then a matching green one.
+[*]Watch the outlines. Turquoise rooms connect to the fixed docking airlock, orange rooms still need a connection and red marks a conflict. Use straight passages and avoid loops.
+[*]Once every room connects, choose [b]Apply layout[/b]. Review the plan before selecting [b]Finish module construction[/b] to save and reload. Check the rebuilt passages, items and wiring afterward.
+[/list]
+
+[h2]Controls[/h2]
+[b]Ctrl + drag[/b] moves a detached group. [b]Shift + drag[/b] turns off snapping. Scroll to zoom or hold the middle mouse button to pan. [b]Ctrl + Z[/b] undoes a step, even after [b]Detach all[/b].
+
+For diagnostics, press F3 and enter [b]outpostshipyard diagnostics[/b].
+[url=https://github.com/maschine34675/Barotrauma-Mods/tree/main/LocalMods/Modulwerft]Source code and full guide[/url]

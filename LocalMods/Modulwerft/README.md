@@ -6,7 +6,9 @@ Rearrange rooms in an outpost you own and preview the passages between them. Req
 
 ## Install
 
-For a manual installation, close Barotrauma and copy the built `Modulwerft` folder into `Barotrauma/LocalMods`. If you are updating, replace the previous folder. Check that `LocalMods/Modulwerft/filelist.xml` and `LocalMods/Modulwerft/Windows/Modulwerft.dll` are present. Enable **Home & Harbor** and **Outpost Shipyard** in the Mods menu.
+For a manual installation, close Barotrauma and copy the built `Modulwerft` folder into `Barotrauma/LocalMods`. Keep the folder name so existing game configurations can find the mod.
+
+When updating from version 1.3.2 or earlier, replace the old `Windows` folder so it contains only `OutpostShipyard.dll`. Check that `LocalMods/Modulwerft/filelist.xml` and `LocalMods/Modulwerft/Windows/OutpostShipyard.dll` are present. Enable **Home & Harbor** and **Outpost Shipyard** in the Mods menu.
 
 The plugin connects to Home & Harbor automatically when content loads and checks again at the start of each round. You can keep your existing mod order.
 

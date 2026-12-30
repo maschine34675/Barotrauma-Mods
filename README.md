@@ -20,7 +20,7 @@ Fifteen independent Windows mods for Barotrauma. Build the ones you want and ena
 | [Railgun Launch Impulse](LocalMods/RailgunStartimpuls/) | Apply higher launch impulses up to the game's physics limit. |
 | [Faster Swarm Torpedoes](LocalMods/Schwarmtorpedos/) | Increase speed and tracking for all four **Home & Harbor** swarm torpedoes. |
 | [Revival Serum](LocalMods/Reanimationsserum/) | Locate fallen crew bots and revive them with a craftable injection. |
-| [Outpost Shipyard](LocalMods/Modulwerft/) | Rearrange outpost modules in **Home & Harbor** single-player campaigns. |
+| [Outpost Shipyard](LocalMods/Modulwerft/) | Rearrange outpost modules in **Home & Harbor** single-player campaigns. [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866396445) |
 
 ## Build on Windows
 

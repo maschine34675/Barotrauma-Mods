@@ -1,0 +1,3 @@
+1.3.3 — First Workshop test build for Windows single-player with Home & Harbor.
+
+Rearrange outpost modules in Puzzle mode, preview connections and undo layout changes before saving. The Windows plugin is now named OutpostShipyard.dll.
