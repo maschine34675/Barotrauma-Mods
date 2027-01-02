@@ -20,6 +20,7 @@ internal sealed class Puzzle
     private readonly Dictionary<PlacedModule,bool> restricted;
     private readonly Dictionary<PlacedModule,Vector2> shifts;
     private readonly Dictionary<Port,Vector2> origin;
+    private readonly Dictionary<Port,float> insets;
     private readonly List<Link> edges = new();
     private readonly HashSet<Link> initial = new();
     private sealed record Step(Vector2[] Offsets, Link[] Edges);
@@ -96,6 +97,10 @@ internal sealed class Puzzle
             { used.Add(p.Door); doors.Add(p); }
         Ports=doors.ToArray();
         origin=Ports.ToDictionary(p=>p,PortOrigin);
+        insets=Ports.ToDictionary(p=>p,p=>{
+            Layout.Exterior(p.Owner,p.Door,out float inset);
+            return inset;
+        });
         initial.UnionWith(edges);
         Evaluate();
     }
@@ -164,9 +169,13 @@ internal sealed class Puzzle
     {
         var difference=At(moving)-At(target);
         float projected=Vector2.Dot(difference,target.Direction);
-        float length=Math.Clamp(MathF.Round(projected/10)*10,Layout.MinLength,Layout.MaxLength);
-        // A flush seam is a supported native connection without a hallway.
-        if(MathF.Abs(projected)<100) length=0;
+        // The generator measures clearance between hull edges, not door centers.
+        // Vertical shafts need over 200 units of clear space for a path node.
+        float inset=insets[moving]+insets[target];
+        float minimum=moving.Door.IsHorizontal ? Layout.MinLength :
+            Math.Max(Layout.MinLength, (MathF.Floor((200+inset)/10)+1)*10);
+        float length=Math.Clamp(MathF.Round(projected/10)*10,minimum,Layout.MaxLength);
+        if(projected>=-Layout.DirectLimit && projected-inset<=Layout.DirectLimit) length=0;
         else if(manual && (projected<0 || projected>Layout.MaxLength)) length=400;
         return Units(target.Direction*length-difference);
     }
@@ -245,6 +254,29 @@ internal sealed class Puzzle
         ha.Inflate(-32,-32); hb.Inflate(-32,-32);
         return ha.Intersects(hb) || ha.Intersects(rb) || hb.Intersects(ra);
     }
+
+    // Path pads both ends. At a corner the door and hatch padding can meet
+    // inside their room, where the generator builds no passage. Use a single
+    // hull, since the module's bounding box can also contain empty space.
+    private bool InsideSharedHull(Link first,Link second,Rectangle overlap)
+    {
+        if(first.Source.Door.IsHorizontal==second.Source.Door.IsHorizontal) return false;
+        bool Shared(Port p) => p.Owner==second.Source.Owner || p.Owner==second.Target.Owner;
+        var port=Shared(first.Source) ? first.Source : Shared(first.Target) ? first.Target : null;
+        if(port==null) return false;
+
+        // Translate the draft overlap back to live coordinates via the shared port.
+        overlap.Location+=(port.Door.Position-At(port)).ToPoint();
+        foreach(var entity in port.Owner.Entities)
+        {
+            if(entity is not Hull { Removed:false } hull) continue;
+            var r=hull.Rect;
+            r.Y-=r.Height;
+            if(r.Contains(overlap)) return true;
+        }
+        return false;
+    }
+
     private void Evaluate()
     {
         IndexPorts(); Flood(Root,Connected);
@@ -290,11 +322,10 @@ internal sealed class Puzzle
             {
                 var o=edges[j];
                 if(Unchanged(l) && Unchanged(o) && Shift(a)==Shift(o.Source.Owner)) continue;
-                if(route.Intersects(Layout.Path(At(o.Source),At(o.Target))))
-                {
-                    Mark(a,b,"Passages intersect.");
-                    Conflict.Add(o.Source.Owner); Conflict.Add(o.Target.Owner);
-                }
+                var overlap=Rectangle.Intersect(route,Layout.Path(At(o.Source),At(o.Target)));
+                if(overlap.IsEmpty || InsideSharedHull(l,o,overlap)) continue;
+                Mark(a,b,"Passages intersect.");
+                Conflict.Add(o.Source.Owner); Conflict.Add(o.Target.Owner);
             }
         }
         if(Occupied.Count!=2*edges.Count) Problem="Two links share a connection point.";

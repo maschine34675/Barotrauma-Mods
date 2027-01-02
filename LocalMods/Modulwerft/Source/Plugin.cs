@@ -3,6 +3,7 @@ using Barotrauma.Plugins;
 using HarmonyLib;
 using System.Collections;
 using System.Reflection;
+using System.Xml.Linq;
 
 
 namespace Modulwerft;
@@ -130,7 +131,9 @@ public sealed class Plugin : IBarotraumaPlugin
             Hook(ui, "UpdateMiniMap", nameof(EnsurePanel));
             Hook(builder, "HasOutpostModulesReadyToBuildOrRemove", nameof(Ready));
             Hook(builder, "HallwayNeedsRebuild", nameof(Rebuild));
+            Hook(builder, "LoadOutpostEntities", nameof(Loaded));
             Hook(data, "SaveCurrentOutpost", nameof(Saved));
+            BuildMenu.Bind(harmony, ui, builder);
             connected = dlc;
             boundAt = reason;
             bound = true;
@@ -166,10 +169,29 @@ public sealed class Plugin : IBarotraumaPlugin
         // Even a reattachment with identical final coordinates needs a new passage.
         if (!__result && GameMain.IsSingleplayer && Workspace.Rewired(__0)) __result = true;
     }
-    private static void Saved(Submarine __0)
+    private static void Saved(Submarine __0, XElement ___OutpostEntitiesElement)
     {
-        if (Workspace.Outpost == __0 && __0.OutpostModules.All(m => m.TemporaryMoveOffset == Microsoft.Xna.Framework.Vector2.Zero))
-            Workspace.Reset();
+        if (Workspace.Outpost != __0 || __0.OutpostModules.Any(m => m.TemporaryMoveOffset != Microsoft.Xna.Framework.Vector2.Zero))
+            return;
+        try
+        {
+            if (GameMain.IsSingleplayer && Workspace.Pending)
+                Connections.Save(__0, ___OutpostEntitiesElement);
+        }
+        catch (Exception ex) { Warn("Saving module connections", ex); }
+        finally { Workspace.Reset(); }
+    }
+
+    // The generator has picked the surviving doors. MapLoaded has not yet
+    // applied the serialized disabled flags to their physics bodies.
+    private static void Loaded(Submarine __0, object __1, bool __3)
+    {
+        if (__3 || !GameMain.IsSingleplayer) return; // entrance-only preview
+        try
+        {
+            if (Bridge.IsOwn(__1)) Connections.Restore(__0);
+        }
+        catch (Exception ex) { Warn("Restoring module connections", ex); }
     }
     public void Dispose()
     {

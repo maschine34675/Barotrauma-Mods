@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentPackage name="Outpost Shipyard" altnames="Modulwerft" modversion="1.3.3" gameversion="1.15.41.0" corepackage="false">
+<ContentPackage name="Outpost Shipyard" altnames="Modulwerft" modversion="1.3.5" gameversion="1.15.41.0" corepackage="false">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
 </ContentPackage>

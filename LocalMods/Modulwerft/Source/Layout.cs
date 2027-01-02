@@ -1,4 +1,5 @@
 using Barotrauma;
+using Barotrauma.Items.Components;
 using Microsoft.Xna.Framework;
 using Side = Barotrauma.OutpostModuleInfo.GapPosition;
 
@@ -14,9 +15,41 @@ internal sealed record Link(Port Source, Port Target);
 
 internal static class Layout
 {
-    internal const int MinLength = 200, MaxLength = 2500;
+    internal const int MinLength = 200, MaxLength = 2500, DirectLimit = 32;
 
     internal static bool Real(Gap? g) => g is {Removed:false, ConnectedDoor: { UseBetweenOutpostModules:true }} && g.ID != 0;
+
+    // Sample the same points as Gap.FindHulls, but only in the owning room.
+    // A previous hallway or a flush neighbor may still fill the other side.
+    internal static Side Exterior(PlacedModule room, Gap gap, out float inset)
+    {
+        inset = 0;
+        var r = gap.Rect;
+        var a = gap.IsHorizontal ? new Vector2(r.X-1, r.Y-r.Height/2) : new Vector2(r.Center.X, r.Y+1);
+        var b = gap.IsHorizontal ? new Vector2(r.Right+1, a.Y) : new Vector2(a.X, r.Y-r.Height-1);
+        Hull? first = null, second = null;
+        foreach (var e in room.Entities)
+        {
+            if (e is not Hull { Removed:false } h) continue;
+            if (Submarine.RectContains(h.Rect, a, true)) first = h;
+            if (Submarine.RectContains(h.Rect, b, true)) second = h;
+        }
+        if ((first == null) == (second == null)) return Side.None;
+        var hull = (first ?? second)!.Rect;
+        var p = gap.Position;
+        if (gap.IsHorizontal)
+        {
+            inset = first != null ? hull.Right - p.X : p.X - hull.X;
+            return first != null ? Side.Right : Side.Left;
+        }
+        inset = first != null ? p.Y - (hull.Y - hull.Height) : hull.Y - p.Y;
+        return first != null ? Side.Bottom : Side.Top;
+    }
+
+    internal static bool IsDock(Gap g) => DockingPort.List.Any(d => d.Item.Submarine == g.Submarine &&
+        Submarine.RectContains(d.Item.Rect, g.ConnectedDoor!.Item.Position));
+
+    internal static bool HasWall(Gap g) => g.ConnectedDoor!.Item.linkedTo.Any(e => e is Structure { Removed:false });
 
     internal static string CheckTree(IReadOnlyCollection<PlacedModule> modules)
     {
@@ -44,20 +77,12 @@ internal static class Layout
         {
             var g = info.Gap;
             if (g == null || !Real(g) || !seen.Add(g) || used.Contains(g)) continue;
-            if (!g.IsDisabled && !Workspace.Released(g)) continue;
+            if (IsDock(g)) continue;
             var side = Workspace.OldSide(g);
-            if (side == Side.None) side = OutpostGenerator.GetGapPosition(g);
-            if (side == Side.None && g.IsDisabled && !g.IsRoomToRoom)
+            if (side == Side.None)
             {
-                // A disabled exterior door may have no live hull link.
-                // Resolve its side from the adjacent room in the same module.
-                var p = g.Position;
-                var rooms = m.Entities.OfType<Hull>().Where(h => !h.Removed &&
-                    Math.Abs(h.Position.X-p.X) <= h.Rect.Width/2f + g.Rect.Width/2f + 6 &&
-                    Math.Abs(h.Position.Y-p.Y) <= h.Rect.Height/2f + g.Rect.Height/2f + 6).ToArray();
-                if (rooms.Length == 1) side = g.IsHorizontal
-                    ? (p.X < rooms[0].Position.X ? Side.Left : Side.Right)
-                    : (p.Y < rooms[0].Position.Y ? Side.Bottom : Side.Top);
+                if (!g.IsDisabled && !HasWall(g)) continue;
+                side = Exterior(m, g, out _);
             }
             if (side is Side.Left or Side.Right or Side.Top or Side.Bottom) yield return new Port(m,g,side);
         }

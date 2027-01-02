@@ -73,7 +73,21 @@ internal static class Workspace
             }
         return Side.None;
     }
-    internal static bool Released(Gap gap) => OldSide(gap) != Side.None;
+    internal static bool Occupied(Gap gap) => Outpost != null &&
+        Outpost.OutpostModules.Any(m => m.ThisGap == gap || m.PreviousGap == gap);
+
+    // Called after the DLC has applied and cleared the temporary offsets.
+    internal static IEnumerable<(PlacedModule Child, State Before)> ChangedPassages()
+    {
+        if (original == null) yield break;
+        foreach (var (child, before) in original.Values)
+        {
+            if (before.Parent is not { } parent) continue;
+            if (Rewired(child) || child.PositionRelativeToSub - before.OriginalPosition !=
+                                  parent.PositionRelativeToSub - original.Values[parent].OriginalPosition)
+                yield return (child, before);
+        }
+    }
 
     internal static string Undo()
     {

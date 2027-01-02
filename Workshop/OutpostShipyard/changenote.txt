@@ -1,3 +1,8 @@
-1.3.3 — First Workshop test build for Windows single-player with Home & Harbor.
+1.3.5 - Module connections
 
-Rearrange outpost modules in Puzzle mode, preview connections and undo layout changes before saving. The Windows plugin is now named OutpostShipyard.dll.
+- Freed doors and hatches are available in the regular Modules tab after Apply layout. Undo restores their previous assignments.
+- Direct joins keep one working door or hatch. Corridors and shafts use both ends. Short shafts leave room for a bot waypoint.
+- Saving and reloading now updates linked walls, trim, ladders, wiring and waypoints. Loading an owned outpost also checks for disabled parts left over from older layouts.
+- Fixed a false "Passages intersect" warning when using a door and a hatch near the same corner, for example when placing a turret below a basin module.
+
+Back up your campaign before rearranging rooms.
